@@ -12,7 +12,7 @@ class DetailsScreen extends StatelessWidget{
     String buildExperienceText({
       required bool hasFlutter,
       required bool hasAndroid,
-      required bool hasIos, // Opcional si también lo usas como en la imagen
+      required bool hasIos,
     }) {
       final skills = [
         if (hasFlutter) 'Flutter',
@@ -21,7 +21,7 @@ class DetailsScreen extends StatelessWidget{
       ];
 
       if (skills.isEmpty) {
-        return 'No experience specified'; // O devolver cadena vacía ''
+        return 'No experience specified';
       }
 
       if (skills.length == 1) {
