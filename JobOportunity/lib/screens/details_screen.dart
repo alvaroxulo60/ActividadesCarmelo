@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:job_oportunity/data/details.dart';
 
 class DetailsScreen extends StatelessWidget{
-  Details _details;
-  DetailsScreen({super.key, required this._details});
+  final Details _details;
+  const DetailsScreen({super.key, required this._details});
 
   @override
   Widget build(BuildContext context) {

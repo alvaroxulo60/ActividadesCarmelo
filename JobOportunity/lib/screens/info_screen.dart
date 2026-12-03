@@ -54,11 +54,7 @@ class InfoScreenState extends State<InfoScreen> {
               value: _remote,
               onChanged: (value) {
                 setState(() {
-                  if (_remote == false) {
-                    _remote = true;
-                  } else {
-                    _remote = false;
-                  }
+                 _remote = value;
                 });
               },
               title: Text("Remoto: "),
@@ -79,11 +75,7 @@ class InfoScreenState extends State<InfoScreen> {
               value: _flutter,
               onChanged: (value) {
                 setState(() {
-                  if (_flutter == false) {
-                    _flutter = true;
-                  } else {
-                    _flutter = false;
-                  }
+                 _flutter = value!;
                 });
               },
               title: Text("Flutter: "),
@@ -93,11 +85,7 @@ class InfoScreenState extends State<InfoScreen> {
               value: _android,
               onChanged: (value) {
                 setState(() {
-                  if (_android == false) {
-                    _android = true;
-                  } else {
-                    _android = false;
-                  }
+                 _android = value!;
                 });
               },
               title: Text("Android: "),
@@ -107,11 +95,7 @@ class InfoScreenState extends State<InfoScreen> {
               value: _ios,
               onChanged: (value) {
                 setState(() {
-                  if (_ios == false) {
-                    _ios = true;
-                  } else {
-                    _ios = false;
-                  }
+                  _ios = value!;
                 });
               },
               title: Text("Ios: "),
