@@ -7,3 +7,22 @@
 [] TOOD: Funcionalidad del slider. 
 [] TODO: Mi código es legible y está bien comentando.
  */
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+class TermsConditions extends StatefulWidget{
+
+
+  @override
+  State<StatefulWidget> createState() {
+    return _TermsConditionsState();
+  }
+}
+
+class _TermsConditionsState extends State<TermsConditions>{
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold();
+  }
+}
