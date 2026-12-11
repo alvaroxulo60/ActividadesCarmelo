@@ -2,8 +2,9 @@ import 'package:cat_game/data/data_avatar.dart';
 import 'package:cat_game/widgets/avatar_logo.dart';
 import 'package:flutter/material.dart';
 
-/// Pantalla para elegir los avatares según la cantidad de jugadores.
+/// Pantalla para elegir tu avatar y reenviar el número de jugadores a la siguiente pantalla.
 class SelectAvatar extends StatefulWidget {
+  // Recibimos _players para pasarlo adelante al cambiar de pantalla.
   final double _players;
 
   const SelectAvatar({super.key, required double players}) : _players = players;
@@ -15,51 +16,21 @@ class SelectAvatar extends StatefulWidget {
 }
 
 class _SelectAvatarState extends State<SelectAvatar> {
-  late double _players;
+  // ID del único avatar elegido por el usuario.
+  int? _selectedAvatarId;
 
-  // Única fuente de verdad: guarda los IDs de los avatares seleccionados
-  // para evitar duplicados y saber exactamente cuáles están activos.
-  final Set<int> _selectedIds = {};
+  bool get _hasSelectedAvatar => _selectedAvatarId != null;
 
-  // Calcula dinámicamente cuántos personajes se han seleccionado.
-  double get _contador => _selectedIds.length.toDouble();
-
-  @override
-  void initState() {
-    super.initState();
-    _players = widget._players;
-  }
-
-  /// Muestra un aviso en pantalla cuando ya se alcanzó el cupo máximo.
-  void _mostrarAlertaCupoLleno() {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(
-            'Cupo completo (${_players.toInt()} jugadores). Quita uno con doble toque para cambiar.',
-          ),
-          behavior: SnackBarBehavior.floating,
-          duration: const Duration(seconds: 2),
-        ),
-      );
-  }
-
-  /// Alterna la selección de un avatar respetando el límite de jugadores.
   void _toggleAvatar(int id) {
     setState(() {
-      if (_selectedIds.contains(id)) {
-        // Si ya estaba seleccionado, se quita de la selección.
-        _selectedIds.remove(id);
-      } else if (_selectedIds.length < _players) {
-        // Solo se agrega si aún no se alcanzó el máximo de jugadores.
-        _selectedIds.add(id);
-      }else {
-        // Si ya está completo el cupo, se muestra la alerta en pantalla.
-        _mostrarAlertaCupoLleno();
+      if (_selectedAvatarId == id) {
+        _selectedAvatarId = null;
+      } else {
+        _selectedAvatarId = id;
       }
     });
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -69,11 +40,10 @@ class _SelectAvatarState extends State<SelectAvatar> {
       appBar: AppBar(
         title: const Text("Choose your avatar"),
         actions: [
-          // El botón aparece únicamente cuando se completa el cupo de jugadores.
-          if (_contador == _players)
+          if (_hasSelectedAvatar)
             IconButton(
               onPressed: () {
-                // Aquí irá la acción para avanzar a la partida con _selectedIds.
+
               },
               icon: const Icon(Icons.sports_mma, size: 34),
             ),
@@ -90,10 +60,7 @@ class _SelectAvatarState extends State<SelectAvatar> {
         itemBuilder: (context, index) {
           final avatar = avatars[index];
           final int id = avatar['id'] as int;
-
-          // Se evalúa en cada build a partir de _selectedIds,
-          // garantizando que el color y el estado no se pierdan al hacer scroll.
-          final bool isSelected = _selectedIds.contains(id);
+          final bool isSelected = _selectedAvatarId == id;
 
           return AvatarLogo(
             id: id,
