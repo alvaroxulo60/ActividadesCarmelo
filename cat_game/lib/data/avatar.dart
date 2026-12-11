@@ -11,4 +11,6 @@ class Avatar {
   String? image;
 
   Avatar({this.id, this.firstName, this.lastName, this.age, this.jobTitle});
+
+
 }

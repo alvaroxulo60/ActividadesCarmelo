@@ -24,6 +24,7 @@ class _HomeState extends State<Home> {
           mainAxisAlignment: .center,
           children: [
             Image.asset("assets/images/logo.png", width: 250, height: 250),
+            SizedBox(height: 50,),
             Form(
               key: _formKey,
               child: Column(
@@ -90,7 +91,11 @@ class _HomeState extends State<Home> {
             SizedBox(height: 20),
             ElevatedButton.icon(
               icon: Icon(Icons.gamepad, color: Colors.blue),
-              onPressed: () => Navigator.pushNamed(context, "/terms"),
+              onPressed: () {
+                if(_formKey.currentState!.validate()){
+                  Navigator.pushNamed(context, "/terms");
+                }
+              },
               label: Text(
                 "Go!!",
                 style: TextStyle(color: Colors.black, fontWeight: .bold),

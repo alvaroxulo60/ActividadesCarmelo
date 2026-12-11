@@ -1,4 +1,5 @@
 import 'package:cat_game/home.dart';
+import 'package:cat_game/select_avatar.dart';
 import 'package:cat_game/terms_conditions.dart';
 import 'package:flutter/material.dart';
 
@@ -14,14 +15,13 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        useMaterial3: true,
         appBarTheme: AppBarTheme(
           backgroundColor: const Color.fromRGBO(136, 32, 67, 100),
           centerTitle: true,
-          titleTextStyle: const TextStyle(
-            color: Colors.white,
-            fontSize: 25,
-            fontWeight: .bold,
-          ),
+          foregroundColor: Colors.white,
+          iconTheme: IconThemeData(color: Colors.white),
+          titleTextStyle: const TextStyle(color: Colors.white, fontSize: 25),
           actionsIconTheme: const IconThemeData(color: Colors.white),
         ),
         scaffoldBackgroundColor: Colors.grey[300],
@@ -43,13 +43,19 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: "/",
       onGenerateRoute: (settings) {
-        if(settings.name == "/"){
-          return MaterialPageRoute(builder: (context) => Home(),);
+        if (settings.name == "/") {
+          return MaterialPageRoute(builder: (context) => Home());
         }
-        if(settings.name == "/terms"){
-          return MaterialPageRoute(builder: (context) => TermsConditions(),);
+        if (settings.name == "/terms") {
+          return MaterialPageRoute(builder: (context) => TermsConditions());
         }
-    },
+        if(settings.name == "/avatar"){
+          final double _players = settings.arguments as double;
+          return MaterialPageRoute(builder: (context) => SelectAvatar(players: _players),);
+        }
+
+        return MaterialPageRoute(builder: (context) => Home(),);
+      },
       home: Home(),
     );
   }
