@@ -18,6 +18,7 @@ class SelectAvatar extends StatefulWidget {
 class _SelectAvatarState extends State<SelectAvatar> {
   // ID del único avatar elegido por el usuario.
   int? _selectedAvatarId;
+  double _players = 0;
 
   bool get _hasSelectedAvatar => _selectedAvatarId != null;
 
@@ -29,6 +30,12 @@ class _SelectAvatarState extends State<SelectAvatar> {
         _selectedAvatarId = id;
       }
     });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _players = widget._players;
   }
 
 
@@ -43,7 +50,7 @@ class _SelectAvatarState extends State<SelectAvatar> {
           if (_hasSelectedAvatar)
             IconButton(
               onPressed: () {
-
+                Navigator.pushNamed(context, "/opponents", arguments: _players);
               },
               icon: const Icon(Icons.sports_mma, size: 34),
             ),

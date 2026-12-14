@@ -1,4 +1,5 @@
 import 'package:cat_game/home.dart';
+import 'package:cat_game/opponents.dart';
 import 'package:cat_game/select_avatar.dart';
 import 'package:cat_game/terms_conditions.dart';
 import 'package:flutter/material.dart';
@@ -52,6 +53,10 @@ class MyApp extends StatelessWidget {
         if(settings.name == "/avatar"){
           final double _players = settings.arguments as double;
           return MaterialPageRoute(builder: (context) => SelectAvatar(players: _players),);
+        }
+        if(settings.name == "/opponents"){
+          final double _players = settings.arguments as double;
+          return MaterialPageRoute(builder: (context) => Opponents(players: _players),);
         }
 
         return MaterialPageRoute(builder: (context) => Home(),);

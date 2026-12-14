@@ -9,3 +9,48 @@
 [] TODO: Se mantienen los estilos de los elementos seleccionados cuando hacemos scroll. 
 [] TODO: Mi código es legible y está bien comentando.
  */
+
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+class Opponents extends StatefulWidget{
+
+  final double _players;
+
+  const Opponents({super.key, required this._players});
+  @override
+  State<StatefulWidget> createState() {
+    return _OpponentsState();
+  }
+}
+
+
+class _OpponentsState extends State<Opponents>{
+
+  double _players = 0;
+  int _contador = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _players = widget._players;
+  }
+  @override
+  Widget build(BuildContext context) {
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Choose yours opponents"),
+         actions: [
+           Text("$_contador/${_players.round()}")
+         ],
+      ),
+      body: SingleChildScrollView(
+        scrollDirection: .horizontal,
+        child: Container(),
+      ),
+    );
+  }
+
+}
