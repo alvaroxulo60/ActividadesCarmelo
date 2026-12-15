@@ -1,7 +1,10 @@
+import 'package:cat_game/data/data.dart';
+import 'package:cat_game/glass_tile_game.dart';
 import 'package:cat_game/home.dart';
 import 'package:cat_game/opponents.dart';
 import 'package:cat_game/select_avatar.dart';
 import 'package:cat_game/terms_conditions.dart';
+import 'package:cat_game/winner.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -18,7 +21,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         appBarTheme: AppBarTheme(
-          backgroundColor: const Color.fromRGBO(136, 32, 67, 100),
+          backgroundColor: const Color.fromRGBO(136, 32, 67, 1),
           centerTitle: true,
           foregroundColor: Colors.white,
           iconTheme: IconThemeData(color: Colors.white),
@@ -55,13 +58,19 @@ class MyApp extends StatelessWidget {
           return MaterialPageRoute(builder: (context) => SelectAvatar(players: _players),);
         }
         if(settings.name == "/opponents"){
-          final double _players = settings.arguments as double;
-          return MaterialPageRoute(builder: (context) => Opponents(players: _players),);
+          final Data _players = settings.arguments as Data;
+          return MaterialPageRoute(builder: (context) => Opponents(data: _players,),);
+        }
+        if(settings.name == "/game"){
+          final Data _data = settings.arguments as Data;
+          return MaterialPageRoute(builder: (context) => GlassBridge(data: _data, opponents: _data.opponents),);
+        }
+        if(settings.name == "/winner"){
+          return MaterialPageRoute(builder: (context) => Winner(),);
         }
 
         return MaterialPageRoute(builder: (context) => Home(),);
       },
-      home: Home(),
     );
   }
 }

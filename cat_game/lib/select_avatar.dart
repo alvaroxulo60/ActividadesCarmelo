@@ -1,3 +1,4 @@
+import 'package:cat_game/data/data.dart';
 import 'package:cat_game/data/data_avatar.dart';
 import 'package:cat_game/widgets/avatar_logo.dart';
 import 'package:flutter/material.dart';
@@ -50,7 +51,7 @@ class _SelectAvatarState extends State<SelectAvatar> {
           if (_hasSelectedAvatar)
             IconButton(
               onPressed: () {
-                Navigator.pushNamed(context, "/opponents", arguments: _players);
+                Navigator.pushNamed(context, "/opponents", arguments: Data(players: _players, id: _selectedAvatarId));
               },
               icon: const Icon(Icons.sports_mma, size: 34),
             ),
