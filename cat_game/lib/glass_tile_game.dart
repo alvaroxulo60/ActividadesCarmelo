@@ -4,7 +4,9 @@ import 'package:cat_game/data/avatar.dart';
 import 'package:cat_game/data/data.dart';
 import 'package:flutter/material.dart';
 
-/// Pantalla del minijuego de los cristales (8 filas de 2 cristales).
+/// Pantalla del minijuego de los cristales con 8 filas de 2 cristales cada una.
+/// El jugador avanza fila a fila: acertar un cristal sólido permite avanzar;
+/// pisar un cristal frágil lo vuelve blanco, resta una vida y devuelve al inicio.
 class GlassBridge extends StatefulWidget {
   final Data data;
   final List<Avatar> opponents;
@@ -25,16 +27,16 @@ class _GlassBridgeState extends State<GlassBridge> {
 
   final Random _random = Random();
 
-  // Columna (0 o 1) frágil en cada fila
+  // Guarda qué columna (0 o 1) es frágil en cada una de las 8 filas
   late final List<int> _fragileColumnPerRow;
 
-  // Cristales frágiles ya pisados (se muestran en blanco)
+  // Almacena las coordenadas ("fila-columna") de los cristales frágiles ya rotos
   final Set<String> _brokenGlasses = <String>{};
 
-  // Fila actual donde debe saltar el jugador (0 = primera fila arriba)
+  // Fila actual donde le corresponde saltar al jugador (0 = primera fila)
   int _currentRow = 0;
 
-  // Vidas / intentos restantes
+  // Vidas o intentos restantes del jugador
   late int _remainingAttempts;
 
   bool _isGameOver = false;
@@ -48,7 +50,8 @@ class _GlassBridgeState extends State<GlassBridge> {
     _initGame();
   }
 
-  /// Inicializa el tablero y calcula los intentos aleatorios entre 1 y el total de rivales.
+  /// Configura aleatoriamente el cristal frágil por fila y calcula las vidas iniciales
+  /// entre 1 y el total de oponentes seleccionados.
   void _initGame() {
     _fragileColumnPerRow = List<int>.generate(
       _totalRows,
@@ -65,13 +68,14 @@ class _GlassBridgeState extends State<GlassBridge> {
     _hasWon = false;
   }
 
+  /// Genera una clave única para identificar un cristal por fila y columna.
   String _glassKey(int row, int col) => '$row-$col';
 
-  /// Gestiona el salto del usuario sobre un cristal de la fila indicada.
+  /// Evalúa el salto del jugador sobre un cristal concreto.
   void _onGlassPressed(int row, int col) {
     if (_isGameOver || _hasWon) return;
 
-    // Solo se permite saltar en la fila activa actual
+    // Impide saltar a filas distintas de la fila activa actual
     if (row != _currentRow) {
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
@@ -88,7 +92,7 @@ class _GlassBridgeState extends State<GlassBridge> {
     final bool isFragile = _fragileColumnPerRow[row] == col;
 
     if (isFragile) {
-      // Cristal frágil: cambia a blanco, resta 1 vida y vuelve a la fila inicial (0)
+      // Si el cristal es frágil: se marca en blanco, se resta 1 vida y se vuelve al inicio
       setState(() {
         _brokenGlasses.add(_glassKey(row, col));
         _remainingAttempts--;
@@ -100,7 +104,7 @@ class _GlassBridgeState extends State<GlassBridge> {
         }
       });
     } else {
-      // Cristal sólido: avanza a la siguiente fila o gana al completar las 8 filas
+      // Si el cristal es sólido: pasa a la siguiente fila o gana si completó la 8.ª
       if (_currentRow + 1 >= _totalRows) {
         setState(() {
           _hasWon = true;
@@ -114,7 +118,7 @@ class _GlassBridgeState extends State<GlassBridge> {
     }
   }
 
-  /// Navega a la pantalla winner.dart al ganar la partida.
+  /// Navega a la pantalla de victoria tras completarse la última fila.
   void _navigateToWinner() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -122,8 +126,7 @@ class _GlassBridgeState extends State<GlassBridge> {
     });
   }
 
-  /// Solo los cristales frágiles ya pisados se muestran en blanco;
-  /// el resto conservan su color base gris sin alterar la casilla izquierda.
+  /// Devuelve blanco si el cristal frágil ya fue pisado, o gris base en caso contrario.
   Color _glassBackgroundColor(int row, int col) {
     if (_brokenGlasses.contains(_glassKey(row, col))) {
       return Colors.white;
@@ -135,12 +138,12 @@ class _GlassBridgeState extends State<GlassBridge> {
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
 
-    // Ancho útil tras aplicar 50 px de margen a izquierda y derecha
+    // Calcula el ancho de cada cristal descontando los 50 px de margen lateral a cada lado
     final double usableWidth = max(180.0, screenSize.width - 100.0);
     final double glassWidth =
     ((usableWidth - 24) / _columnsPerRow).clamp(70.0, 180.0);
 
-    // Alto adaptable para que las 8 filas encajen en el espacio disponible
+    // Calcula el alto adaptable de cada cristal según el alto de la pantalla
     final double availableBoardHeight = max(240.0, screenSize.height - 230.0);
     final double glassHeight =
     (availableBoardHeight / _totalRows - 8).clamp(32.0, 62.0);
@@ -152,7 +155,7 @@ class _GlassBridgeState extends State<GlassBridge> {
       ),
       body: Column(
         children: [
-          // Tablero de 8 filas x 2 cristales con separación lateral de 50 px
+          // Cuadrícula de 8 filas x 2 cristales con margen lateral de 50 px
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 50, vertical: 8),
@@ -192,7 +195,7 @@ class _GlassBridgeState extends State<GlassBridge> {
             ),
           ),
 
-          // Zona inferior: Avatar + vidas/intentos (o solo "Looser" en rojo si pierde)
+          // Pie con el avatar del jugador y las vidas restantes (o "Looser" en rojo al perder)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 18),
             child: Row(

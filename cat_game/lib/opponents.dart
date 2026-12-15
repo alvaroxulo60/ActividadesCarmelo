@@ -4,7 +4,7 @@ import 'package:cat_game/data/data_avatar.dart';
 import 'package:cat_game/widgets/player_card.dart';
 import 'package:flutter/material.dart';
 
-/// Pantalla para seleccionar el número de rivales establecido en términos y condiciones.
+/// Pantalla para seleccionar el número exacto de rivales establecido en términos y condiciones.
 class Opponents extends StatefulWidget {
   final Data _data;
 
@@ -18,11 +18,16 @@ class _OpponentsState extends State<Opponents> {
   late final Data _data;
   late final List<Avatar> _opponents;
 
-  // Guardamos los IDs seleccionados aquí para conservar el estado al hacer scroll
+  // Almacena los IDs seleccionados para conservar el estado aunque se haga scroll
   final Set<int> _selectedIds = <int>{};
 
+  // Máximo de rivales permitidos según la pantalla anterior
   int get _maxOpponents => _data.players.round();
+
+  // Cantidad actual de rivales seleccionados
   int get _contador => _selectedIds.length;
+
+  // Indica si ya se alcanzó el número exacto de rivales requeridos
   bool get _selectionComplete => _contador == _maxOpponents && _maxOpponents > 0;
 
   @override
@@ -30,7 +35,7 @@ class _OpponentsState extends State<Opponents> {
     super.initState();
     _data = widget._data;
 
-    // Excluimos el personaje elegido en la pantalla anterior y leemos las claves reales de rawData
+    // Filtra fuera el avatar elegido por el usuario y mapea el resto a objetos Avatar
     _opponents = DataAvatar.rawData
         .where((p) => p['id'] != _data.id)
         .map(
@@ -45,6 +50,7 @@ class _OpponentsState extends State<Opponents> {
         .toList();
   }
 
+  /// Selecciona un oponente si no se ha superado el límite permitido.
   void _handleSelect(Avatar avatar) {
     if (_selectedIds.contains(avatar.id)) return;
 
@@ -66,6 +72,7 @@ class _OpponentsState extends State<Opponents> {
     });
   }
 
+  /// Deselecciona un oponente previamente elegido.
   void _handleDeselect(Avatar avatar) {
     if (!_selectedIds.contains(avatar.id)) return;
 
@@ -74,12 +81,12 @@ class _OpponentsState extends State<Opponents> {
     });
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Choose yours opponents"),
+        // Contador superior derecho con el progreso de selección
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 16),
@@ -99,6 +106,7 @@ class _OpponentsState extends State<Opponents> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            // Lista horizontal de tarjetas de oponentes
             SizedBox(
               height: 300,
               child: ListView.separated(
@@ -122,6 +130,7 @@ class _OpponentsState extends State<Opponents> {
               ),
             ),
             const SizedBox(height: 16),
+            // Botón visible solo cuando se ha completado la selección de oponentes
             if (_selectionComplete)
               TextButton(
                 onPressed: () {

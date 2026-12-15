@@ -7,10 +7,12 @@ import 'package:cat_game/terms_conditions.dart';
 import 'package:cat_game/winner.dart';
 import 'package:flutter/material.dart';
 
+/// Punto de entrada de la aplicación Flutter.
 void main() {
   runApp(const MyApp());
 }
 
+/// Widget raíz que configura el tema visual y la navegación por rutas de la app.
 class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
 
@@ -18,23 +20,24 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      // Tema global: AppBar granate con título centrado, fondo gris claro y bordes en negro
       theme: ThemeData(
         useMaterial3: true,
         appBarTheme: AppBarTheme(
           backgroundColor: const Color.fromRGBO(136, 32, 67, 1),
           centerTitle: true,
           foregroundColor: Colors.white,
-          iconTheme: IconThemeData(color: Colors.white),
+          iconTheme: const IconThemeData(color: Colors.white),
           titleTextStyle: const TextStyle(color: Colors.white, fontSize: 25),
           actionsIconTheme: const IconThemeData(color: Colors.white),
         ),
         scaffoldBackgroundColor: Colors.grey[300],
-        textSelectionTheme: TextSelectionThemeData(
+        textSelectionTheme: const TextSelectionThemeData(
           cursorColor: Colors.black,
           selectionColor: Colors.black26,
           selectionHandleColor: Colors.black,
         ),
-        inputDecorationTheme: InputDecorationTheme(
+        inputDecorationTheme: const InputDecorationTheme(
           floatingLabelStyle: TextStyle(color: Colors.black),
           focusedBorder: UnderlineInputBorder(
             borderSide: BorderSide(color: Colors.black, width: 2),
@@ -46,6 +49,7 @@ class MyApp extends StatelessWidget {
         ),
       ),
       initialRoute: "/",
+      // Resuelve las rutas nombradas y extrae los argumentos requeridos por cada pantalla
       onGenerateRoute: (settings) {
         if (settings.name == "/") {
           return MaterialPageRoute(builder: (context) => Home());
@@ -53,24 +57,35 @@ class MyApp extends StatelessWidget {
         if (settings.name == "/terms") {
           return MaterialPageRoute(builder: (context) => TermsConditions());
         }
-        if(settings.name == "/avatar"){
-          final double _players = settings.arguments as double;
-          return MaterialPageRoute(builder: (context) => SelectAvatar(players: _players),);
+        if (settings.name == "/avatar") {
+          final double players = settings.arguments as double;
+          return MaterialPageRoute(
+            builder: (context) => SelectAvatar(players: players),
+          );
         }
-        if(settings.name == "/opponents"){
-          final Data _players = settings.arguments as Data;
-          return MaterialPageRoute(builder: (context) => Opponents(data: _players,),);
+        if (settings.name == "/opponents") {
+          final Data players = settings.arguments as Data;
+          return MaterialPageRoute(
+            builder: (context) => Opponents(data: players),
+          );
         }
-        if(settings.name == "/game"){
-          final Data _data = settings.arguments as Data;
-          return MaterialPageRoute(builder: (context) => GlassBridge(data: _data, opponents: _data.opponents),);
+        if (settings.name == "/game") {
+          final Data data = settings.arguments as Data;
+          return MaterialPageRoute(
+            builder: (context) =>
+                GlassBridge(data: data, opponents: data.opponents),
+          );
         }
-        if(settings.name == "/winner"){
-          return MaterialPageRoute(builder: (context) => Winner(),);
+        if (settings.name == "/winner") {
+          return MaterialPageRoute(
+            builder: (context) => Winner(),
+          );
         }
 
-        return MaterialPageRoute(builder: (context) => Home(),);
+        // Ruta por defecto en caso de navegar a una ruta no reconocida
+        return MaterialPageRoute(builder: (context) => Home());
       },
+      home: Home(),
     );
   }
 }

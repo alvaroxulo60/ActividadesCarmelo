@@ -2,7 +2,8 @@ import 'package:cat_game/data/avatar.dart';
 import 'package:cat_game/widgets/avatar_logo.dart';
 import 'package:flutter/material.dart';
 
-/// Tarjeta de oponente con la distribución exacta de la segunda captura.
+/// Tarjeta cuadrada (300x300) que muestra la información de un oponente.
+/// Responde a un toque para seleccionar y a un doble toque para deseleccionar.
 class PlayerCard extends StatelessWidget {
   final Avatar _avatar;
   final VoidCallback? _onSelect;
@@ -20,7 +21,10 @@ class PlayerCard extends StatelessWidget {
         _onDeselect = onDeselect,
         _seleccionado = seleccionado;
 
+  // Color cuando el oponente está seleccionado
   static const Color _selectedColor = Color.fromRGBO(176, 32, 77, 1);
+
+  // Color por defecto cuando el oponente no está seleccionado
   static const Color _unselectedColor = Color.fromRGBO(14, 83, 98, 1);
 
   @override
@@ -43,14 +47,14 @@ class PlayerCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           child: Stack(
             children: [
-              // Color de fondo según selección
+              // Fondo de la tarjeta según estado de selección
               Positioned.fill(
                 child: ColoredBox(
                   color: _seleccionado ? _selectedColor : _unselectedColor,
                 ),
               ),
 
-              // Nombre y apellido centrados arriba
+              // Nombre y apellido centrados en la parte superior
               Positioned(
                 top: 14,
                 left: 8,
@@ -86,7 +90,7 @@ class PlayerCard extends StatelessWidget {
                 ),
               ),
 
-              // Avatar de 160x160 abajo a la izquierda
+              // Imagen de avatar de 160x160 ubicada abajo a la izquierda
               Positioned(
                 left: 0,
                 bottom: 0,
@@ -97,7 +101,7 @@ class PlayerCard extends StatelessWidget {
                 ),
               ),
 
-              // Cargo y edad abajo a la derecha (separación 5 derecha, 10 inferior)
+              // Puesto y edad alineados abajo a la derecha
               Positioned(
                 right: 5,
                 bottom: 10,
